@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Azure/Azure-Landing-Zones-Library/main/schemas/architecture_definition.json",
+  "name": "alz_core",
+  "management_groups": [
+    {
+      "archetypes": [
+        "intermediate_root_custom"
+      ],
+      "display_name": "Core",
+      "exists": false,
+      "id": "mg-core",
+      "parent_id": null
+    },
+    {
+      "archetypes": [
+        "decommissioned"
+      ],
+      "display_name": "Quarantine",
+      "exists": false,
+      "id": "mg-quarantine",
+      "parent_id": "mg-core"
+    }
+  ]
+}

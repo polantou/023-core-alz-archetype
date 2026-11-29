@@ -1,0 +1,30 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2022-06-01",
+  "name": "Deny-RTWO-Default-Route",
+  "location": "uksouth",
+  "dependsOn": [],
+  "properties": {
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "displayName": "Deny Route tables without required route.",
+    "description": "placeholder",
+    "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/Deny-RTWO-Default-Route",
+    "enforcementMode": "Enforce",
+    "nonComplianceMessages": [],
+    "parameters": {
+      "addressPrefix": {
+        "value": "$addressPrefix"
+      },
+      "nextHopType": {
+        "value": "$nextHopType"
+      },
+      "nextHopIpAddress": {
+        "value": "$nextHopIpAddress"
+      }
+    },
+    "notScopes": []
+  },
+  "identity": {
+    "type": "SystemAssigned"
+  }
+}

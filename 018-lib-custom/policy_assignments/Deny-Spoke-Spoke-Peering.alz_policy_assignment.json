@@ -1,0 +1,28 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2022-06-01",
+  "name": "Deny-Spoke-Spoke-Peering",
+  "location": "uksouth",
+  "dependsOn": [],
+  "properties": {
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "description": "placeholder",
+    "displayName": "VNet Peering is only allowed to approved VNets",
+    "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/Deny-Spoke-Spoke-Peering",
+    "enforcementMode": "Enforce",
+    "nonComplianceMessages": [],
+    "parameters": {
+      "allowedVnets": {
+        "value": "$allowedVnets"
+      },
+      "effect": 
+      {
+        "value": "$effect"
+      }
+    },
+    "notScopes": []
+  },
+  "identity": {
+    "type": "SystemAssigned"
+  }
+}
