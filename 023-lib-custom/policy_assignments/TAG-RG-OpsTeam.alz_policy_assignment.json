@@ -1,0 +1,19 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2022-06-01",
+  "name": "TAG-RG-OpsTeam",
+  "location": "${default_location}",
+  "dependsOn": [],
+  "properties": {
+    "displayName": "Inherit TAG from RG if not exists - OpsTeam",
+    "description": "Inherits specific tag from RG if tag and value doesnt exist - OpsTeam.",
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/ea3f2387-9b95-492a-a190-fcdc54f7b070",
+    "enforcementMode": "DoNotEnforce",
+    "nonComplianceMessages": [],
+    "parameters": {},
+    "notScopes": []
+  },
+  "identity": {
+    "type": "SystemAssigned"
+  }
+}

@@ -1,0 +1,30 @@
+{
+    "name": "Deploy-Sec-Cat-Log-LA",
+    "type": "Microsoft.Authorization/policyAssignments",
+    "apiVersion": "2019-09-01",
+    "properties": {
+      "description": "Custom - security logging to defined LAW",
+      "displayName": "Custom - Deploys security related logs to LAW",
+      "notScopes": [],
+      "parameters": {
+      "diagnosticSettingName": {
+        "value": "$diagnosticSettingsName"
+      },
+      "logAnalytics": {
+        "value": "$logAnalytics"
+      },
+      "effect": 
+      {
+        "value": "$effect"
+      }
+
+    },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policySetDefinitions/f5b29bc4-feca-4cc6-a58a-772dd5e290a5",
+      "scope": "${current_scope_resource_id}",
+      "enforcementMode": null
+    },
+    "location": "${default_location}",
+    "identity": {
+      "type": "SystemAssigned"
+    }
+  }

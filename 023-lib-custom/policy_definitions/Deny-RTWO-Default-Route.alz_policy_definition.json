@@ -1,0 +1,86 @@
+{
+    "name": "Deny-RTWO-Default-Route",
+    "type": "Microsoft.Authorization/policyDefinitions",
+    "properties": {
+        "mode": "All",
+        "displayName": "Deny Creation of route table without default route",
+        "description": "Cannot create route table without default route",
+        "parameters": {
+            "addressPrefix": {
+                "type": "String",
+                "metadata": {
+                    "description": "Enter FW IP",
+                    "displayName": "FW or NVA IP"
+                },
+                "defaultValue": "0.0.0.0/0"
+            },
+            "nextHopType": {
+                "type": "String",
+                "metadata": {
+                    "description": "Enter Next Hop Type",
+                    "displayName": "NextHopType"
+                },
+                "defaultValue": "VirtualAppliance"
+            },
+            "nextHopIpAddress": {
+                "type": "String",
+                "metadata": {
+                    "description": "Enter Next Hop IP address",
+                    "displayName": "nextHopIpAddress"
+                },
+                "defaultValue": "10.100.1.4"
+            },
+            "effect": {
+                "type": "String",
+                "metadata": {
+                    "description": "Enable or disable the execution of the policy",
+                    "displayName": "Effect"
+                },
+                "allowedValues": [
+                    "deny",
+                    "audit",
+                    "disabled",
+                    "Deny",
+                    "Audit",
+                    "Disabled"
+                ],
+                "defaultValue": "deny"
+            }
+        },
+        "policyRule": {
+            "if": {
+                "allOf": [
+                    {
+                        "equals": "Microsoft.Network/routeTables",
+                        "field": "type"
+                    },
+                    {
+                        "count": {
+                            "field": "Microsoft.Network/routeTables/routes[*]",
+                            "where": {
+                                "allOf": [
+                                    {
+                                        "equals": "[parameters('addressPrefix')]",
+                                        "field": "Microsoft.Network/routeTables/routes[*].addressPrefix"
+                                    },
+                                    {
+                                        "equals": "[parameters('nextHopType')]",
+                                        "field": "Microsoft.Network/routeTables/routes[*].nextHopType"
+                                    },
+                                    {
+                                        "equals": "[parameters('nextHopIpAddress')]",
+                                        "field": "Microsoft.Network/routeTables/routes[*].nextHopIpAddress"
+                                    }
+                                ]
+                            }
+                        },
+                        "less": 1
+                    }
+                ]
+            },
+            "then": {
+                "effect": "[parameters('effect')]"
+            }
+        }
+    }
+}

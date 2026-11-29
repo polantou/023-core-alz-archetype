@@ -1,0 +1,18 @@
+{
+  "type": "Microsoft.Authorization/policyAssignments",
+  "apiVersion": "2022-06-01",
+  "name": "Deny-Resource-Locations",
+  "location": "uksouth",
+  "dependsOn": [],
+  "properties": {
+    "scope": "/providers/Microsoft.Management/managementGroups/placeholder",
+    "displayName": "Deny resouce locations outside specified list.",
+    "description": "Resources can be placed to the list of allowed locations only.",
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c",
+    "enforcementMode": "Default",
+    "nonComplianceMessages": [],
+    "parameters": {},
+    "notScopes": []
+  }
+}
+
